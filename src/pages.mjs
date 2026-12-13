@@ -17,7 +17,7 @@ const card = (p) => `<article class="card reveal">
   <p class="price">${price(p)}</p>
   <div class="btns">
    <button class="btn ghost" data-add-cart data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}" ${p.price == null ? "disabled" : ""}>Add to Cart</button>
-   <a class="btn" href="${enquiry(p)}" ${ext}>Buy on WhatsApp</a>
+   
   </div>
   <a class="more" href="/products/${p.slug}/">View Details</a>
  </div>
@@ -91,9 +91,20 @@ const productPage = (p) => `
    <dt>Estimated delivery</dt><dd>4–7 working days after dispatch/processing, subject to serviceability and courier conditions</dd>
   </dl>
   <h2>How to customize</h2>
-  <p>Send a clear, original photo on WhatsApp and tell us about any cropping, text or other requests. Online photo upload is not open yet.</p>
+  
+  <p>Choose your original photo below. You can preview it before continuing.</p>
+  <div class="photo-upload">
+    <label for="customer-photo"><strong>Upload Your Photo</strong></label>
+    <input id="customer-photo" data-photo-input type="file" accept="image/jpeg,image/png,image/webp">
+    <p class="note">JPG, PNG or WEBP · Maximum size 10 MB</p>
+    <div data-photo-preview class="photo-preview" hidden>
+      <img alt="Your selected photo preview">
+      <p data-photo-name></p>
+      <button type="button" class="btn ghost" data-photo-remove>Remove Photo</button>
+    </div>
+  </div>
   <div class="btns">
-   <a class="btn" href="${enquiry(p)}" ${ext}>Buy on WhatsApp</a>
+   
    <button class="btn ghost" data-add-cart data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}" ${p.price == null ? "disabled" : ""}>Add to Cart</button>
    <button class="btn ghost" data-wishlist-toggle data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}">Wishlist</button>
   </div>

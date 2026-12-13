@@ -172,6 +172,58 @@ document.addEventListener('click', event => {
   }
 });
 
+
+document.addEventListener('change', event => {
+  const input = event.target.closest('[data-photo-input]');
+  if (!input) return;
+
+  const file = input.files?.[0];
+  if (!file) return;
+
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    toast('Please select a JPG, PNG or WEBP image.');
+    input.value = '';
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    toast('Photo must be smaller than 10 MB.');
+    input.value = '';
+    return;
+  }
+
+  const preview = $('[data-photo-preview]');
+  const image = preview?.querySelector('img');
+  if (!preview || !image) return;
+
+  if (image.dataset.objectUrl) URL.revokeObjectURL(image.dataset.objectUrl);
+  const url = URL.createObjectURL(file);
+  image.src = url;
+  image.dataset.objectUrl = url;
+  $('[data-photo-name]').textContent = file.name;
+  preview.hidden = false;
+});
+
+document.addEventListener('click', event => {
+  const remove = event.target.closest('[data-photo-remove]');
+  if (!remove) return;
+
+  const input = $('[data-photo-input]');
+  const preview = $('[data-photo-preview]');
+  const image = preview?.querySelector('img');
+
+  if (image?.dataset.objectUrl) URL.revokeObjectURL(image.dataset.objectUrl);
+  if (image) {
+    image.removeAttribute('src');
+    delete image.dataset.objectUrl;
+  }
+  if (input) input.value = '';
+  if (preview) preview.hidden = true;
+  const name = $('[data-photo-name]');
+  if (name) name.textContent = '';
+  toast('Photo removed.');
+});
+
 const menu = $('.menu');
 if (menu) {
   const setMenu = open => {

@@ -159,3 +159,28 @@ footer li a:hover{color:var(--gold-hi)}
 [data-cart-page] > .review { padding:22px; margin-top:20px; }
 [data-wishlist-page] .card { min-width:0; }
 [data-wishlist-page] .info { padding:20px; }
+
+
+/* Customer photo upload and preview */
+.photo-upload {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.photo-upload input {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  color: inherit;
+}
+.photo-preview[hidden] { display: none; }
+.photo-preview img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  max-height: 360px;
+  object-fit: contain;
+  margin-top: 16px;
+  border-radius: 8px;
+}
