@@ -15,7 +15,7 @@ export const svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${icon[n]
 
 export function layout({ path, title, description, body, noindex = false, ld = [] }) {
   const abs = (p) => site.url + p;
-  const data = [{ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, slogan: site.tagline, email: site.email, telephone: site.phoneIntl, sameAs: [site.instagram], ...(site.url && { url: site.url, logo: abs('/img/logo-512.png') }) }, ...ld];
+  const data = [{ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, slogan: site.tagline, email: site.email, telephone: site.phoneIntl, sameAs: [site.instagram], ...(site.url && { url: site.url, logo: abs('/img/frame-wala-logo.png') }) }, ...ld];
   const links = (list) => list.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('');
   return `<!doctype html>
 <html lang="en-IN">
@@ -44,7 +44,7 @@ ${data.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replac
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
  <div class="wrap bar">
-  <a class="brand" href="/"><img src="/img/logo-112.webp" width="56" height="56" alt="FRAME WALA logo"><span>FRAME WALA</span></a>
+  <a class="brand" href="/"><img src="/img/frame-wala-logo.png" width="56" height="56" alt="FRAME WALA logo"><span>FRAME WALA</span></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><ul>${nav.map(([h, t]) => `<li><a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
   <div class="icons">
@@ -59,7 +59,7 @@ ${body}
 <footer>
  <div class="wrap cols">
   <div>
-   <img src="/img/logo-640.webp" width="150" height="150" alt="FRAME WALA official logo" loading="lazy">
+   <img src="/img/frame-wala-logo.png" width="150" height="150" alt="FRAME WALA official logo" loading="lazy">
    <p class="tag">${site.tagline}</p>
   </div>
   <div><h2>Quick Links</h2><ul>${links([...nav, ['/faq/', 'FAQ'], ['/login/', 'Login'], ['/signup/', 'Sign Up'], ['/account/orders/', 'My Orders']])}</ul></div>
