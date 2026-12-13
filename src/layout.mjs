@@ -38,7 +38,6 @@ ${site.url ? `<meta property="og:url" content="${abs(path)}"><meta property="og:
 <link rel="stylesheet" href="/css/style.css">
 <script src="/js/head.js"></script>
 <script src="/js/main.js" defer></script>
-<script type="module" src="/js/auth.js"></script>
 ${data.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
@@ -49,7 +48,6 @@ ${data.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replac
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><ul>${nav.map(([h, t]) => `<li><a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
   <div class="icons">
-   <a href="/account/" aria-label="My account">${svg('user')}</a>
    <a href="/wishlist/" aria-label="Wishlist">${svg('heart')}<span data-wishlist-count>0</span></a>
    <a href="/cart/" aria-label="Cart">${svg('bag')}<span data-cart-count>0</span></a>
   </div>
@@ -64,7 +62,7 @@ ${body}
    <img src="/img/frame-wala-logo.png" width="150" height="150" alt="FRAME WALA official logo" loading="lazy">
    <p class="tag">${site.tagline}</p>
   </div>
-  <div><h2>Quick Links</h2><ul>${links([...nav, ['/faq/', 'FAQ'], ['/login/', 'Login'], ['/signup/', 'Sign Up'], ['/account/orders/', 'My Orders']])}</ul></div>
+  <div><h2>Quick Links</h2><ul>${links([...nav, ['/faq/', 'FAQ']])}</ul></div>
   <div><h2>Shop</h2><ul>${links([['/products/a4-metal-photo-frame/', 'A4 Metal Frames'], ['/products/a6-metal-photo-frame/', 'A6 Metal Frames'], ['/products/custom-metal-photo-frame/', 'Custom Metal Frames']])}</ul>
    <h2>Policies</h2><ul>${links([['/privacy-policy/', 'Privacy Policy'], ['/terms/', 'Terms and Conditions'], ['/shipping-policy/', 'Shipping Policy'], ['/refund-policy/', 'Return and Refund Policy']])}</ul></div>
   <div><h2>Contact</h2><ul>
