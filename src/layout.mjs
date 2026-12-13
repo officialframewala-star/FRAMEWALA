@@ -38,6 +38,7 @@ ${site.url ? `<meta property="og:url" content="${abs(path)}"><meta property="og:
 <link rel="stylesheet" href="/css/style.css">
 <script src="/js/head.js"></script>
 <script src="/js/main.js" defer></script>
+<script type="module" src="/js/auth.js"></script>
 ${data.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
