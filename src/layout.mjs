@@ -49,7 +49,8 @@ ${data.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replac
   <nav id="nav" aria-label="Main"><ul>${nav.map(([h, t]) => `<li><a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
   <div class="icons">
    <a href="/account/" aria-label="My account">${svg('user')}</a>
-   <a href="/cart/" aria-label="Cart">${svg('bag')}</a>
+   <a href="/wishlist/" aria-label="Wishlist">${svg('heart')}<span data-wishlist-count>0</span></a>
+   <a href="/cart/" aria-label="Cart">${svg('bag')}<span data-cart-count>0</span></a>
   </div>
  </div>
 </header>

@@ -4,21 +4,19 @@ import { views } from './art.mjs';
 
 const price = (p) => p.price == null ? 'Price to be announced' : `₹${p.price.toLocaleString('en-IN')}`;
 const enquiry = (p) => wa(`Hello FRAME WALA, I would like to order the ${p.name}.`);
-const soonCart = 'data-soon="The online cart is not open yet. Use Buy on WhatsApp to order."';
-const soonWish = 'data-soon="The wishlist is not open yet."';
 
 const img = (src, alt, eager) => `<span class="ph"><img src="${src}" alt="${esc(alt)}" width="800" height="800"${eager ? '' : ' loading="lazy"'}></span>`;
 
 const card = (p) => `<article class="card reveal">
  <a href="/products/${p.slug}/">${img(`/img/${p.art}-front.svg`, `Illustration of the ${p.name}`)}</a>
- <button class="wish" ${soonWish} aria-label="Add ${p.name} to wishlist">${svg('heart')}</button>
+ <button class="wish" data-wishlist-toggle data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}" aria-label="Add ${p.name} to wishlist">${svg('heart')}</button>
  <div class="info">
   <h3><a href="/products/${p.slug}/">${p.name}</a></h3>
   <p>${p.short}</p>
   <p class="size">${p.size}</p>
   <p class="price">${price(p)}</p>
   <div class="btns">
-   <button class="btn ghost" ${soonCart}>Add to Cart</button>
+   <button class="btn ghost" data-add-cart data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}" ${p.price == null ? "disabled" : ""}>Add to Cart</button>
    <a class="btn" href="${enquiry(p)}" ${ext}>Buy on WhatsApp</a>
   </div>
   <a class="more" href="/products/${p.slug}/">View Details</a>
@@ -96,8 +94,8 @@ const productPage = (p) => `
   <p>Send a clear, original photo on WhatsApp and tell us about any cropping, text or other requests. Online photo upload is not open yet.</p>
   <div class="btns">
    <a class="btn" href="${enquiry(p)}" ${ext}>Buy on WhatsApp</a>
-   <button class="btn ghost" ${soonCart}>Add to Cart</button>
-   <button class="btn ghost" ${soonWish}>Wishlist</button>
+   <button class="btn ghost" data-add-cart data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}" ${p.price == null ? "disabled" : ""}>Add to Cart</button>
+   <button class="btn ghost" data-wishlist-toggle data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}">Wishlist</button>
   </div>
  </div>
 </section>
@@ -136,7 +134,8 @@ export const pages = [
   { path: '/gallery/', title: 'Gallery | FRAME WALA Metal Photo Frames', description: 'Browse FRAME WALA metal photo frame styles in A4, A6 and custom sizes.', body: head('Gallery') + `<section class="wrap pad">${gallery(12)}${illusNote}</section>` },
   { path: '/about/', title: 'About Us | FRAME WALA', description: 'FRAME WALA creates customized metal photo frames and personalized gifts.', body: head('About Us', site.tagline) + `<article class="wrap narrow prose"><p>FRAME WALA creates customized metal photo frames and personalized gifts.</p><p>A photograph on a phone is easy to forget. In a frame, it stays where you can see it. You choose the moment, and we frame it in metal.</p><h2>What we make</h2><ul><li>A4 metal photo frames</li><li>A6 metal photo frames</li><li>Custom metal photo frames</li></ul><p><a class="btn" href="/shop/">Shop Now</a></p></article>` },
   { path: '/contact/', title: 'Contact Us | FRAME WALA', description: `Contact FRAME WALA on WhatsApp or phone at ${site.phone}, by email or on Instagram.`, body: head('Contact Us', 'We are happy to help with your frame.') + `<section class="wrap pad contacts">${contactCards}</section>` },
-  { path: '/cart/', noindex: true, title: 'Your Cart | FRAME WALA', description: 'Your FRAME WALA cart.', body: soon('Your Cart', 'The online cart is not open yet. You can order any frame on WhatsApp.') },
+  { path: '/cart/', noindex: true, title: 'Your Cart | FRAME WALA', description: 'Your FRAME WALA cart.', body: head('Your Cart', 'Review your selected frames.') + '<section class="wrap narrow pad" data-cart-page><p>Loading cart...</p></section>' },
+  { path: '/wishlist/', noindex: true, title: 'My Wishlist | FRAME WALA', description: 'Your saved FRAME WALA products.', body: head('My Wishlist', 'Your favourite frames.') + '<section class="wrap pad" data-wishlist-page><div class="grid"><p>Loading wishlist...</p></div></section>' },
   { path: '/checkout/', noindex: true, title: 'Checkout | FRAME WALA', description: 'FRAME WALA checkout.', body: soon('Checkout', 'Online checkout and payment are not open yet. Please do not send card or bank details to anyone claiming to take payment through this page.') },
   { path: '/login/', noindex: true, title: 'Customer Login | FRAME WALA', description: 'FRAME WALA customer login.', body: soon('Customer Login', 'Customer accounts are not open yet.', '<p>New here? <a href="/signup/">See Sign Up</a>.</p>') },
   { path: '/signup/', noindex: true, title: 'Create Account | FRAME WALA', description: 'Create a FRAME WALA account.', body: soon('Create Account', 'Account registration is not open yet. You do not need an account to order on WhatsApp.', '<p>Already registered? <a href="/login/">See Login</a>.</p>') },
