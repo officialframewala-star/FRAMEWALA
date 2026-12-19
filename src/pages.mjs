@@ -1,27 +1,30 @@
 import { site, products } from './config.mjs';
 import { esc, wa, ext, svg } from './layout.mjs';
-import { views } from './art.mjs';
+const galleryPhotos = ["framewala-01.png","framewala-02.png","framewala-03.png","framewala-04.jpg","framewala-05.png","framewala-06.png","framewala-07.png","framewala-08.png"];
+const productPhotos = {"a4-metal-photo-frame":"framewala-02.png","a6-metal-photo-frame":"framewala-03.png","custom-metal-photo-frame":"framewala-04.jpg"};
 
 const price = (p) => p.price == null ? 'Price to be announced' : `₹${p.price.toLocaleString('en-IN')}`;
 const enquiry = (p) => wa(`Hello FRAME WALA, I would like to order the ${p.name}.`);
 
 const img = (src, alt, eager) => `<span class="ph"><img src="${src}" alt="${esc(alt)}" width="800" height="800"${eager ? '' : ' loading="lazy"'}></span>`;
 
-const card = (p) => `<article class="card reveal">
- <a href="/products/${p.slug}/">${img(`/img/${p.art}-front.svg`, `Illustration of the ${p.name}`)}</a>
- <button class="wish" data-wishlist-toggle data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}" aria-label="Add ${p.name} to wishlist">${svg('heart')}</button>
- <div class="info">
-  <h3><a href="/products/${p.slug}/">${p.name}</a></h3>
-  <p>${p.short}</p>
-  <p class="size">${p.size}</p>
-  <p class="price">${price(p)}</p>
-  <div class="btns">
-   <button class="btn ghost" data-add-cart data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}" ${p.price == null ? "disabled" : ""}>Add to Cart</button>
-   
-  </div>
-  <a class="more" href="/products/${p.slug}/">View Details</a>
- </div>
-</article>`;
+const card = (p) => {
+  const photo = productPhotos[p.slug];
+  return `<article class="card reveal">
+   <a href="/products/${p.slug}/">${img('/img/products/' + photo, p.name + ' metal photo panel')}</a>
+   <button class="wish" data-wishlist-toggle data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}" aria-label="Add ${p.name} to wishlist">${svg('heart')}</button>
+   <div class="info">
+    <h3><a href="/products/${p.slug}/">${p.name}</a></h3>
+    <p>${p.short}</p>
+    <p class="size">${p.size}</p>
+    <p class="price">${price(p)}</p>
+    <div class="btns">
+     <button class="btn ghost" data-add-cart data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}" ${p.price == null ? "disabled" : ""}>Add to Cart</button>
+    </div>
+    <a class="more" href="/products/${p.slug}/">View Details</a>
+   </div>
+  </article>`;
+};
 
 const head = (title, sub) => `<section class="page-head"><div class="wrap"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div></section>`;
 const sec = (title, inner, cls = '') => `<section class="band ${cls}"><div class="wrap"><h2 class="title reveal">${title}</h2>${inner}</div></section>`;
@@ -34,10 +37,10 @@ const steps = `<ol class="steps">
 </ol>`;
 
 const gallery = (n) => {
-  const all = products.flatMap((p) => views.map(([v, label]) => [`/img/${p.art}-${v}.svg`, `Illustration of ${p.name}, ${label}`]));
-  return `<div class="grid tiles">${all.slice(0, n).map(([s, a]) => `<figure class="reveal">${img(s, a)}</figure>`).join('')}</div>`;
+  return `<div class="grid tiles">${galleryPhotos.slice(0, n).map((photo, i) =>
+    `<figure class="reveal">${img('/img/products/' + photo, 'FRAME WALA metal photo panel ' + (i + 1))}</figure>`
+  ).join('')}</div>`;
 };
-const illusNote = '<p class="note">These are illustrations. Photographs of our real metal frames will replace them.</p>';
 
 const home = `
 <section class="hero">
@@ -62,7 +65,7 @@ ${sec('Why Choose FRAME WALA', `<ul class="why">
 <li class="reveal"><h3>Your own photo</h3><p>Each frame is personalized with the picture you send.</p></li>
 <li class="reveal"><h3>Made for gifting</h3><p>A personal present for birthdays, weddings and anniversaries.</p></li>
 <li class="reveal"><h3>Talk to us directly</h3><p>Reach us by WhatsApp, phone, email or Instagram.</p></li></ul>`)}
-${sec('Gallery', gallery(6) + illusNote + '<p class="center"><a class="btn ghost" href="/gallery/">View Gallery</a></p>', 'alt')}
+${sec('Gallery', gallery(6) + '<p class="center"><a class="btn ghost" href="/gallery/">View Gallery</a></p>', 'alt')}
 ${sec('How It Works', steps)}
 ${sec('Customer Reviews', `<div class="grid">${[1, 2, 3].map(() => '<div class="review reveal"><strong>Placeholder</strong><p>A real customer review will appear here.</p></div>').join('')}</div>`, 'alt')}
 ${sec('Follow Us on Instagram', `<p class="center reveal">See our latest work at ${site.instagramHandle}.</p><p class="center"><a class="btn ghost" href="${site.instagram}" ${ext}>Open Instagram</a></p>`)}
@@ -72,9 +75,8 @@ const productPage = (p) => `
 <div class="wrap crumbs"><a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>${p.name}</span></div>
 <section class="wrap product">
  <div class="shots">
-  <div class="main-shot">${img(`/img/${p.art}-front.svg`, `Illustration of ${p.name}, front view`, true)}</div>
-  <div class="thumbs">${views.map(([v, label], i) => `<button data-src="/img/${p.art}-${v}.svg" data-alt="Illustration of ${p.name}, ${label}" aria-pressed="${i === 0}" aria-label="Show ${label}"><img src="/img/${p.art}-${v}.svg" alt="" width="90" height="90"></button>`).join('')}</div>
-  ${illusNote}
+  <div class="main-shot">${img('/img/products/' + productPhotos[p.slug], p.name + ' metal photo panel', true)}</div>
+  <div class="thumbs">${galleryPhotos.map((photo, i) => `<button data-src="/img/products/${photo}" data-alt="FRAME WALA metal photo panel ${i + 1}" aria-pressed="${photo === productPhotos[p.slug]}" aria-label="Show product photo ${i + 1}"><img src="/img/products/${photo}" alt="" width="90" height="90"></button>`).join('')}</div>
  </div>
  <div>
   <h1>${p.name}</h1>
@@ -142,7 +144,7 @@ export const pages = [
     path: `/products/${p.slug}/`, title: `${p.name} | Personalized Photo Gift | FRAME WALA`, description: `${p.short} Customized ${p.name} by FRAME WALA.`, body: productPage(p),
     ld: [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Shop', '/shop/'], [p.name, `/products/${p.slug}/`]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: (site.url || '') + u })) }],
   })),
-  { path: '/gallery/', title: 'Gallery | FRAME WALA Metal Photo Frames', description: 'Browse FRAME WALA metal photo frame styles in A4, A6 and custom sizes.', body: head('Gallery') + `<section class="wrap pad">${gallery(12)}${illusNote}</section>` },
+  { path: '/gallery/', title: 'Gallery | FRAME WALA Metal Photo Frames', description: 'Browse FRAME WALA metal photo frame styles in A4, A6 and custom sizes.', body: head('Gallery') + `<section class="wrap pad">${gallery(12)}</section>` },
   { path: '/about/', title: 'About Us | FRAME WALA', description: 'FRAME WALA creates customized metal photo frames and personalized gifts.', body: head('About Us', site.tagline) + `<article class="wrap narrow prose"><p>FRAME WALA creates customized metal photo frames and personalized gifts.</p><p>A photograph on a phone is easy to forget. In a frame, it stays where you can see it. You choose the moment, and we frame it in metal.</p><h2>What we make</h2><ul><li>A4 metal photo frames</li><li>A6 metal photo frames</li><li>Custom metal photo frames</li></ul><p><a class="btn" href="/shop/">Shop Now</a></p></article>` },
   { path: '/contact/', title: 'Contact Us | FRAME WALA', description: `Contact FRAME WALA on WhatsApp or phone at ${site.phone}, by email or on Instagram.`, body: head('Contact Us', 'We are happy to help with your frame.') + `<section class="wrap pad contacts">${contactCards}</section>` },
   { path: '/cart/', noindex: true, title: 'Your Cart | FRAME WALA', description: 'Your FRAME WALA cart.', body: head('Your Cart', 'Review your selected frames.') + '<section class="wrap narrow pad" data-cart-page><p>Loading cart...</p></section>' },
