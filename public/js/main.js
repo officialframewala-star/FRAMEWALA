@@ -85,76 +85,31 @@ function productFrom(button) {
 }
 
 
-async function uploadCustomerPhoto(file) {
-  const api = 'https://framewalauploadapi.officialframewala.workers.dev/';
-  const response = await fetch(api, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: '{}'
-  });
-
-  if (!response.ok) throw new Error('Signature request failed');
-
-  const signed = await response.json();
-  if (!signed.cloudName || !signed.apiKey || !signed.signature || !signed.timestamp) {
-    throw new Error('Invalid signature response');
-  }
-
-  const form = new FormData();
-  form.append('file', file);
-  form.append('api_key', signed.apiKey);
-  form.append('timestamp', String(signed.timestamp));
-  form.append('signature', signed.signature);
-  form.append('folder', signed.folder);
-  form.append('type', signed.type);
-  form.append('upload_preset', signed.upload_preset);
-
-  const upload = await fetch(
-    'https://api.cloudinary.com/v1_1/' + encodeURIComponent(signed.cloudName) + '/image/upload',
-    { method: 'POST', body: form }
-  );
-
-  const result = await upload.json();
-
-  if (!upload.ok || !result.public_id) {
-    throw new Error(result.error?.message || 'Cloudinary upload failed');
-  }
-
-  return {
-    publicId: result.public_id,
-    cloudName: signed.cloudName,
-    version: result.version || null,
-    format: result.format || null
-  };
-}
-
 async function addToCart(product) {
   if (!product.price || !product.slug) return toast('Product price is unavailable.');
 
   let photoId = null;
-  let cloudPhoto = null;
 
   if (product.photo) {
     try {
-      toast('Uploading your photo...');
-      cloudPhoto = await uploadCustomerPhoto(product.photo);
       photoId = 'photo-' + Date.now() + '-' + Math.random().toString(36).slice(2);
       await savePhoto(photoId, product.photo);
     } catch (error) {
       console.error(error);
-      return toast('Photo upload failed. Please try again.');
+      return toast('Photo could not be saved. Please try again.');
     }
   }
 
   const found = !photoId && cart.find(item =>
-    !item.photoId && item.slug === product.slug &&
+    !item.photoId &&
+    item.slug === product.slug &&
     (item.size || 'A4') === (product.size || 'A4')
   );
 
   if (found) found.qty += 1;
   else {
     const { photo, ...item } = product;
-    cart.push({ ...item, photoId, cloudPhoto, qty: 1 });
+    cart.push({ ...item, photoId, qty: 1 });
   }
 
   save(CART_KEY, cart);
