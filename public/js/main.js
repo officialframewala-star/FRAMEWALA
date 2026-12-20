@@ -395,36 +395,20 @@ renderCart();
 renderWishlist();
 renderCheckoutSummary();
 
-/* FRAME WALA: Reliable 8-photo slideshow */
+/* FRAME WALA: CSP-safe 8-photo slideshow */
 (() => {
   const slides = document.querySelectorAll('.hero-slideshow .hero-product');
   if (slides.length < 2) return;
-  let current = 0;
 
-  slides.forEach((slide, index) => {
-    Object.assign(slide.style, {
-      position: 'absolute',
-      inset: '0',
-      width: '100%',
-      height: '100%',
-      objectFit: 'contain',
-      transition: 'transform 700ms ease, opacity 700ms ease',
-      opacity: index === 0 ? '1' : '0',
-      transform: index === 0 ? 'translateX(0)' : 'translateX(100%)'
-    });
-  });
+  let current = 0;
+  slides[0].classList.add('is-active');
 
   setInterval(() => {
     const next = (current + 1) % slides.length;
-    slides[next].style.transition = 'none';
-    slides[next].style.transform = 'translateX(100%)';
-    slides[next].style.opacity = '0';
-    void slides[next].offsetWidth;
-    slides[next].style.transition = 'transform 700ms ease, opacity 700ms ease';
-    slides[next].style.opacity = '1';
-    slides[next].style.transform = 'translateX(0)';
-    slides[current].style.opacity = '0';
-    slides[current].style.transform = 'translateX(-100%)';
+    slides[current].classList.remove('is-active');
+    slides[current].classList.add('is-prev');
+    slides[next].classList.remove('is-prev');
+    slides[next].classList.add('is-active');
     current = next;
   }, 3000);
 })();

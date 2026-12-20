@@ -384,3 +384,27 @@ footer li a:hover{color:var(--gold-hi)}
     width: min(82%, 390px);
   }
 }
+
+/* FRAME WALA: CSP-safe slideshow states */
+.hero-visual .hero-slideshow .hero-product {
+  opacity: 0;
+  transform: translateX(100%);
+  transition: transform 700ms ease, opacity 700ms ease;
+  animation: none;
+}
+
+.hero-visual .hero-slideshow .hero-product.is-active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.hero-visual .hero-slideshow .hero-product.is-prev {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual .hero-slideshow .hero-product {
+    transition: none;
+  }
+}
