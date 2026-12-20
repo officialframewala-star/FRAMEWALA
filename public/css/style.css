@@ -184,3 +184,203 @@ footer li a:hover{color:var(--gold-hi)}
   margin-top: 16px;
   border-radius: 8px;
 }
+
+/* FRAME WALA checkout form */
+.checkout form {
+  display: grid;
+  gap: 18px;
+}
+
+.checkout form h2 {
+  margin: 18px 0 0;
+  color: #d6b46a;
+}
+
+.checkout form label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.checkout form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #49433a;
+  border-radius: 8px;
+  background: #171717;
+  color: #fff;
+  font: inherit;
+}
+
+.checkout form input:focus {
+  outline: none;
+  border-color: #d6b46a;
+  box-shadow: 0 0 0 2px rgba(214,180,106,.15);
+}
+
+.checkout-notice {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid #806b3f;
+  border-radius: 10px;
+}
+
+.checkout-notice p {
+  margin-bottom: 0;
+}
+
+.checkout form button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+
+/* Customer uploaded photo thumbnail */
+.cart-photo-preview {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  background: #171717;
+  border: 1px solid #806b3f;
+  border-radius: 10px;
+  padding: 5px;
+  margin-top: 10px;
+}
+[data-photo-thumb] p {
+  font-size: 12px;
+  color: #d6b46a;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+/* Premium FRAME WALA homepage hero */
+.hero-premium {
+  padding: 30px 0 54px;
+  background:
+    radial-gradient(ellipse at 25% 35%, #b18a3524, transparent 48%),
+    radial-gradient(ellipse at 80% 80%, #8b6b2920, transparent 42%),
+    #080808;
+}
+.hero-premium .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+  align-items: center;
+  text-align: left;
+}
+.hero-visual {
+  position: relative;
+  min-width: 0;
+  min-height: 400px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.hero-orbit {
+  position: absolute;
+  width: min(85%, 390px);
+  aspect-ratio: 1;
+  border: 1px solid #c9a45155;
+  border-radius: 50%;
+  box-shadow: 0 0 65px #c9a45120, inset 0 0 55px #c9a45112;
+  animation: heroGlow 5s ease-in-out infinite alternate;
+  z-index: -1;
+}
+.hero-product {
+  width: min(82%, 390px);
+  max-height: 390px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 35px #000) drop-shadow(0 0 18px #c9a45130);
+  animation: heroFloat 5s ease-in-out infinite;
+}
+.hero-stamp {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 9px 15px;
+  border: 1px solid #c9a45177;
+  border-radius: 30px;
+  background: #111d;
+  color: #e3c477;
+  font: 600 10px system-ui,sans-serif;
+  letter-spacing: 2px;
+}
+.hero-kicker {
+  color: #d9b45b;
+  font: 600 11px system-ui,sans-serif;
+  letter-spacing: 3px;
+}
+.hero-premium .hero-text h1 {
+  max-width: 620px;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.12;
+  margin: 14px 0;
+}
+.hero-premium .tag {
+  font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+}
+.hero-note {
+  margin-top: 25px;
+  color: #a99a77;
+  font: 600 10px system-ui,sans-serif;
+  letter-spacing: 2px;
+}
+@keyframes heroFloat {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+@keyframes heroGlow {
+  from { transform: scale(.94); opacity: .55; }
+  to { transform: scale(1.06); opacity: 1; }
+}
+@media(max-width:899px) {
+  .hero-premium { padding: 22px 0 42px; }
+  .hero-premium .wrap {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    text-align: center;
+  }
+  .hero-visual { min-height: 270px; }
+  .hero-product { width: min(68%, 270px); max-height: 270px; }
+  .hero-orbit { width: min(75%, 260px); }
+  .hero-stamp { bottom: 0; }
+  .hero-premium .hero-text h1 { margin-inline: auto; }
+  .hero-premium .hero-text .btns { justify-content: center; }
+  .hero-note { margin-top: 18px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-product,.hero-orbit { animation: none; }
+}
+
+
+/* FRAME WALA: clean JavaScript slideshow layout */
+.hero-visual .hero-slideshow {
+  position: relative;
+  display: block;
+  width: min(68%, 270px);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-visual .hero-slideshow .hero-product {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 35px #000);
+}
+
+@media (min-width: 900px) {
+  .hero-visual .hero-slideshow {
+    width: min(82%, 390px);
+  }
+}

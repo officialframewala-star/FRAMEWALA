@@ -2,13 +2,8 @@ import { rm, mkdir, cp, writeFile } from 'node:fs/promises';
 import { site, products } from './src/config.mjs';
 import { layout } from './src/layout.mjs';
 import { pages, notFound } from './src/pages.mjs';
-import { art, views } from './src/art.mjs';
-
 await rm('dist', { recursive: true, force: true });
 await cp('public', 'dist', { recursive: true });
-
-for (const p of products)
-  for (const [v] of views) await writeFile(`dist/img/${p.art}-${v}.svg`, art(p.art, v));
 
 for (const page of pages) {
   await mkdir(`dist${page.path}`, { recursive: true });

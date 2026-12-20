@@ -1,25 +1,29 @@
 import { site, products } from './config.mjs';
 import { esc, wa, ext, svg } from './layout.mjs';
 const galleryPhotos = ["framewala-01.png","framewala-02.png","framewala-03.png","framewala-04.jpg","framewala-05.png","framewala-06.png","framewala-07.png","framewala-08.png"];
-const productPhotos = {"a4-metal-photo-frame":"framewala-02.png","a6-metal-photo-frame":"framewala-03.png","custom-metal-photo-frame":"framewala-04.jpg"};
+const productPhotos = Object.fromEntries(products.map(p => [p.slug, p.photo]));
 
 const price = (p) => p.price == null ? 'Price to be announced' : `₹${p.price.toLocaleString('en-IN')}`;
 const enquiry = (p) => wa(`Hello FRAME WALA, I would like to order the ${p.name}.`);
 
 const img = (src, alt, eager) => `<span class="ph"><img src="${src}" alt="${esc(alt)}" width="800" height="800"${eager ? '' : ' loading="lazy"'}></span>`;
 
+const sizeOptions = (p) => p.sizes.map(x => '<option value="' + x.label + '" data-price="' + x.price + '">' + x.label + ' — ₹' + x.price + '</option>').join('');
+
 const card = (p) => {
   const photo = productPhotos[p.slug];
   return `<article class="card reveal">
    <a href="/products/${p.slug}/">${img('/img/products/' + photo, p.name + ' metal photo panel')}</a>
-   <button class="wish" data-wishlist-toggle data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}" aria-label="Add ${p.name} to wishlist">${svg('heart')}</button>
+   <button class="wish" data-wishlist-toggle data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="550" aria-label="Add ${p.name} to wishlist">${svg('heart')}</button>
    <div class="info">
     <h3><a href="/products/${p.slug}/">${p.name}</a></h3>
     <p>${p.short}</p>
-    <p class="size">${p.size}</p>
-    <p class="price">${price(p)}</p>
+    <label>Choose Size
+     <select data-size-select>${sizeOptions(p)}</select>
+    </label>
+    <p class="price" data-price-label>₹550</p>
     <div class="btns">
-     <button class="btn ghost" data-add-cart data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}" ${p.price == null ? "disabled" : ""}>Add to Cart</button>
+     <button class="btn ghost" data-add-cart data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="550" data-size="A4">Add to Cart</button>
     </div>
     <a class="more" href="/products/${p.slug}/">View Details</a>
    </div>
@@ -42,18 +46,32 @@ const gallery = (n) => {
   ).join('')}</div>`;
 };
 
-const home = `
-<section class="hero">
+const home = `<section class="hero hero-premium">
  <div class="wrap">
-  <div class="logo-reveal"><img src="/img/logo-640.webp" srcset="/img/logo-640.webp 640w, /img/logo-1000.webp 1000w" sizes="(min-width:900px) 460px, 78vw" width="640" height="640" alt="FRAME WALA: ${site.tagline}" fetchpriority="high"></div>
+  <div class="hero-visual">
+   <div class="hero-orbit"></div>
+   <div class="hero-slideshow">
+<img class="hero-product hero-slide slide-1" src="/img/products/framewala-01.png" alt="FRAME WALA product design 1" width="800" height="800" fetchpriority="high">
+<img class="hero-product hero-slide slide-2" src="/img/products/framewala-02.png" alt="FRAME WALA product design 2" width="800" height="800">
+<img class="hero-product hero-slide slide-3" src="/img/products/framewala-03.png" alt="FRAME WALA product design 3" width="800" height="800">
+<img class="hero-product hero-slide slide-4" src="/img/products/framewala-04.jpg" alt="FRAME WALA product design 4" width="800" height="800">
+<img class="hero-product hero-slide slide-5" src="/img/products/framewala-05.png" alt="FRAME WALA product design 5" width="800" height="800">
+<img class="hero-product hero-slide slide-6" src="/img/products/framewala-06.png" alt="FRAME WALA product design 6" width="800" height="800">
+<img class="hero-product hero-slide slide-7" src="/img/products/framewala-07.png" alt="FRAME WALA product design 7" width="800" height="800">
+<img class="hero-product hero-slide slide-8" src="/img/products/framewala-08.png" alt="FRAME WALA product design 8" width="800" height="800">
+</div>
+   <span class="hero-stamp">YOUR PHOTO · YOUR STORY</span>
+  </div>
   <div class="hero-text">
+   <p class="hero-kicker">MAKE EVERY MEMORY LAST</p>
    <h1>Customized Metal Photo Frames</h1>
    <p class="tag">${site.tagline}</p>
-   <p>Personalized gifts made from the moments you love.</p>
+   <p>Turn your favourite moments into timeless metal memories.</p>
    <div class="btns">
     <a class="btn" href="/shop/">Shop Now</a>
     <a class="btn ghost" href="/gallery/">Explore Collection</a>
    </div>
+   <p class="hero-note">PREMIUM METAL · PERSONALIZED FOR YOU</p>
   </div>
  </div>
 </section>
@@ -76,44 +94,41 @@ const productPage = (p) => `
 <section class="wrap product">
  <div class="shots">
   <div class="main-shot">${img('/img/products/' + productPhotos[p.slug], p.name + ' metal photo panel', true)}</div>
-  <div class="thumbs">${galleryPhotos.map((photo, i) => `<button data-src="/img/products/${photo}" data-alt="FRAME WALA metal photo panel ${i + 1}" aria-pressed="${photo === productPhotos[p.slug]}" aria-label="Show product photo ${i + 1}"><img src="/img/products/${photo}" alt="" width="90" height="90"></button>`).join('')}</div>
+  <div class="thumbs">${galleryPhotos.map((photo, i) => `<button data-src="/img/products/${photo}" data-alt="FRAME WALA metal photo panel ${i + 1}" aria-label="Show product photo ${i + 1}"><img src="/img/products/${photo}" alt="" width="90" height="90"></button>`).join('')}</div>
  </div>
  <div>
   <h1>${p.name}</h1>
-  <p class="price big">${price(p)}</p>
   <p>${p.description}</p>
+  <label>Choose Size
+   <select data-size-select>${sizeOptions(p)}</select>
+  </label>
+  <p class="price big" data-price-label>₹550</p>
   <dl>
-   <dt>Size</dt><dd>${p.size}</dd>
    <dt>Frame material</dt><dd>Metal</dd>
-   <dt>Outer dimensions and finish</dt><dd>To be confirmed</dd>
-   <dt>Gift wrapping</dt><dd>Ask us when ordering</dd>
    <dt>Wall mounting</dt><dd>Separate adhesive-backed magnet included; no drilling or nails required</dd>
-   <dt>Delivery charges</dt><dd>₹79 per order, shown at checkout</dd>
+   <dt>Delivery charges</dt><dd>₹79 per order</dd>
    <dt>Processing time</dt><dd>2–3 working days</dd>
-   <dt>Estimated delivery</dt><dd>4–7 working days after dispatch/processing, subject to serviceability and courier conditions</dd>
+   <dt>Estimated delivery</dt><dd>4–7 working days after dispatch, subject to courier serviceability</dd>
   </dl>
   <h2>How to customize</h2>
-  
   <p>Choose your original photo below. You can preview it before continuing.</p>
   <div class="photo-upload">
-    <label for="customer-photo"><strong>Upload Your Photo</strong></label>
-    <input id="customer-photo" data-photo-input type="file" accept="image/jpeg,image/png,image/webp">
-    <p class="note">JPG, PNG or WEBP · Maximum size 10 MB</p>
-    <div data-photo-preview class="photo-preview" hidden>
-      <img alt="Your selected photo preview">
-      <p data-photo-name></p>
-      <button type="button" class="btn ghost" data-photo-remove>Remove Photo</button>
-    </div>
+   <label for="customer-photo"><strong>Upload Your Photo</strong></label>
+   <input id="customer-photo" data-photo-input type="file" accept="image/jpeg,image/png,image/webp">
+   <p class="note">JPG, PNG or WEBP · Maximum size 10 MB</p>
+   <div data-photo-preview class="photo-preview" hidden>
+    <img alt="Your selected photo preview">
+    <p data-photo-name></p>
+    <button type="button" class="btn ghost" data-photo-remove>Remove Photo</button>
+   </div>
   </div>
   <div class="btns">
-   
-   <button class="btn ghost" data-add-cart data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}" ${p.price == null ? "disabled" : ""}>Add to Cart</button>
-   <button class="btn ghost" data-wishlist-toggle data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price ?? ''}">Wishlist</button>
+   <button class="btn ghost" data-add-cart data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="550" data-size="A4">Add to Cart</button>
+   <button class="btn ghost" data-wishlist-toggle data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="550">Wishlist</button>
   </div>
  </div>
 </section>
 ${sec('You may also like', `<div class="grid">${products.filter((x) => x !== p).map(card).join('')}</div>`, 'alt')}`;
-
 // Pages whose features arrive in later stages: say so honestly and offer a working route.
 const soon = (title, text, extra = '') => head(title) + `<section class="wrap narrow center"><p>${text}</p>${extra}<div class="btns mid"><a class="btn" href="/shop/">Continue Shopping</a><a class="btn ghost" href="${wa('Hello FRAME WALA, I need help with an order.')}" ${ext}>WhatsApp Us</a></div></section>`;
 
@@ -149,7 +164,46 @@ export const pages = [
   { path: '/contact/', title: 'Contact Us | FRAME WALA', description: `Contact FRAME WALA on WhatsApp or phone at ${site.phone}, by email or on Instagram.`, body: head('Contact Us', 'We are happy to help with your frame.') + `<section class="wrap pad contacts">${contactCards}</section>` },
   { path: '/cart/', noindex: true, title: 'Your Cart | FRAME WALA', description: 'Your FRAME WALA cart.', body: head('Your Cart', 'Review your selected frames.') + '<section class="wrap narrow pad" data-cart-page><p>Loading cart...</p></section>' },
   { path: '/wishlist/', noindex: true, title: 'My Wishlist | FRAME WALA', description: 'Your saved FRAME WALA products.', body: head('My Wishlist', 'Your favourite frames.') + '<section class="wrap pad" data-wishlist-page><div class="grid"><p>Loading wishlist...</p></div></section>' },
-  { path: '/checkout/', noindex: true, title: 'Checkout | FRAME WALA', description: 'FRAME WALA checkout.', body: soon('Checkout', 'Online checkout and payment are not open yet. Please do not send card or bank details to anyone claiming to take payment through this page.') },
+  { path: '/checkout/', noindex: true, title: 'Checkout | FRAME WALA', description: 'FRAME WALA checkout.', body: head('Checkout', 'Your details and delivery information.') + `
+<section class="wrap narrow pad checkout">
+  <div class="review checkout-notice">
+    <strong>Secure checkout setup in progress</strong>
+    <p>This form is being prepared. Payment is not active yet. Do not enter real personal or payment details.</p>
+  </div>
+  <h2>Contact Details</h2>
+  <form data-checkout-form>
+    <label>Full Name *
+      <input type="text" name="name" autocomplete="name" placeholder="Enter your full name" required>
+    </label>
+    <label>Mobile Number *
+      <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required>
+    </label>
+    <label>Email Address (optional)
+      <input type="email" name="email" autocomplete="email" placeholder="Enter your email">
+    </label>
+    <h2>Delivery Address</h2>
+    <label>House / Flat / Building *
+      <input type="text" name="address" autocomplete="address-line1" required>
+    </label>
+    <label>Street / Area *
+      <input type="text" name="area" autocomplete="address-line2" required>
+    </label>
+    <label>City *
+      <input type="text" name="city" autocomplete="address-level2" required>
+    </label>
+    <label>State *
+      <input type="text" name="state" value="Maharashtra" autocomplete="address-level1" required>
+    </label>
+    <label>PIN Code *
+      <input type="text" name="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN code" required>
+    </label>
+    <h2>Order Summary</h2>
+    <div class="review" data-checkout-summary>
+      <p>Your cart summary will appear here.</p>
+    </div>
+    <button class="btn" type="button" disabled>Payment setup pending</button>
+  </form>
+</section>` },
   { path: '/track-order/', title: 'Track Order | FRAME WALA', description: 'Track your FRAME WALA order status.', body: soon('Track Order', 'Online tracking is not open yet. Send us your name and order details on WhatsApp for an update.', `<p>Once tracking opens, you will see these stages:</p><ol class="track">${['Order Placed', 'Payment Confirmed', 'Processing', 'Ready to Dispatch', 'Shipped', 'Out for Delivery', 'Delivered'].map((s) => `<li>${s}</li>`).join('')}</ol>`) },
   { path: '/faq/', title: 'FAQ | FRAME WALA Metal Photo Frames', description: 'Answers about FRAME WALA customized metal photo frames, sizes and ordering.', body: head('Frequently Asked Questions') + `<section class="wrap narrow pad">${faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`, ld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
   { path: '/privacy-policy/', noindex: true, title: 'Privacy Policy | FRAME WALA', description: 'How FRAME WALA handles your information.', body: policy('Privacy Policy', [

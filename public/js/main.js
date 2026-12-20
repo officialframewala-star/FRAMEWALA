@@ -2,6 +2,41 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 
 const CART_KEY = 'framewala_cart';
+
+const PHOTO_DB = 'framewala_photo_db';
+const PHOTO_STORE = 'photos';
+
+function openPhotoDB() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(PHOTO_DB, 1);
+    request.onupgradeneeded = () => {
+      request.result.createObjectStore(PHOTO_STORE);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function savePhoto(id, file) {
+  const db = await openPhotoDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(PHOTO_STORE, 'readwrite');
+    tx.objectStore(PHOTO_STORE).put(file, id);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+
+async function getPhoto(id) {
+  const db = await openPhotoDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(PHOTO_STORE, 'readonly');
+    const request = tx.objectStore(PHOTO_STORE).get(id);
+    request.onsuccess = () => { db.close(); resolve(request.result || null); };
+    request.onerror = () => { db.close(); reject(request.error); };
+  });
+}
+
 const WISH_KEY = 'framewala_wishlist';
 
 const read = (key) => {
@@ -32,18 +67,49 @@ function updateCounts() {
 }
 
 function productFrom(button) {
+  const scope = button.closest('.card, .product');
+  const select = scope?.querySelector('[data-size-select]');
+  const option = select?.selectedOptions?.[0];
+  const size = option?.value || button.dataset.size || 'A4';
+  const price = Number(option?.dataset.price || button.dataset.price || 550);
+  const input = scope?.querySelector('[data-photo-input]');
+  const photo = input?.files?.[0] || null;
+
   return {
     slug: button.dataset.slug,
     name: button.dataset.name,
-    price: Number(button.dataset.price)
+    size,
+    price,
+    photo
   };
 }
 
-function addToCart(product) {
-  if (!product.price || !product.slug) return toast('This product is available by enquiry only.');
-  const found = cart.find(item => item.slug === product.slug);
+async function addToCart(product) {
+  if (!product.price || !product.slug) return toast('Product price is unavailable.');
+
+  let photoId = null;
+  if (product.photo) {
+    photoId = 'photo-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    try {
+      await savePhoto(photoId, product.photo);
+    } catch (error) {
+      console.error(error);
+      return toast('Photo could not be saved. Please try again.');
+    }
+  }
+
+  const found = !photoId && cart.find(item =>
+    !item.photoId &&
+    item.slug === product.slug &&
+    (item.size || 'A4') === (product.size || 'A4')
+  );
+
   if (found) found.qty += 1;
-  else cart.push({ ...product, qty: 1 });
+  else {
+    const { photo, ...item } = product;
+    cart.push({ ...item, photoId, qty: 1 });
+  }
+
   save(CART_KEY, cart);
   updateCounts();
   renderCart();
@@ -61,10 +127,27 @@ function toggleWishlist(product) {
   toast(found ? 'Removed from wishlist.' : 'Added to wishlist!');
 }
 
+async function renderPhotoThumbs() {
+  const nodes = $$('[data-photo-thumb]');
+  for (const node of nodes) {
+    try {
+      const photo = await getPhoto(node.dataset.photoThumb);
+      if (!photo) { node.textContent = "Photo unavailable"; continue; }
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(photo);
+      img.alt = "Uploaded customer photo";
+      img.className = "cart-photo-preview";
+      const name = document.createElement("p");
+      name.textContent = photo.name || "Uploaded photo";
+      node.replaceChildren(img, name);
+    } catch (error) {
+      node.textContent = "Photo could not be loaded";
+    }
+  }
+}
 function renderCart() {
   const root = $('[data-cart-page]');
   if (!root) return;
-
   if (!cart.length) {
     root.innerHTML = '<div class="center"><h2>Your cart is empty</h2><p>Choose your favourite metal photo frame.</p><a class="btn" href="/shop/">Continue Shopping</a></div>';
     return;
@@ -73,29 +156,63 @@ function renderCart() {
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   root.innerHTML = `
     <div class="cart-items">
-      ${cart.map(item => `
-        <article class="review">
-          <h3>${escapeHTML(item.name)}</h3>
-          <p>${money(item.price)} each</p>
-          <div class="btns">
-            <button class="btn ghost" data-qty="${item.slug}" data-change="-1">−</button>
-            <strong>${item.qty}</strong>
-            <button class="btn ghost" data-qty="${item.slug}" data-change="1">+</button>
-            <button class="btn ghost" data-remove="${item.slug}">Remove</button>
-          </div>
-          <p>Item total: ${money(item.price * item.qty)}</p>
-        </article>
-      `).join('')}
+      ${cart.map(item => {
+        const size = item.size || 'A4';
+        const key = item.slug + '|' + size;
+        return `
+          <article class="review">
+            <h3>${escapeHTML(item.name)}</h3>
+            <p>Size: <strong>${size}</strong></p>
+            ${item.photoId ? `<div data-photo-thumb="${escapeHTML(item.photoId)}">Loading photo...</div>` : ""}
+            <p>${money(item.price)} each</p>
+            <div class="btns">
+              <button class="btn ghost" data-qty="${key}" data-change="-1">−</button>
+              <strong>${item.qty}</strong>
+              <button class="btn ghost" data-qty="${key}" data-change="1">+</button>
+              <button class="btn ghost" data-remove="${key}">Remove</button>
+            </div>
+            <p>Item total: ${money(item.price * item.qty)}</p>
+          </article>`;
+      }).join('')}
     </div>
     <div class="review">
       <h2>Order Summary</h2>
       <p>Subtotal: <strong>${money(subtotal)}</strong></p>
       <p>Delivery: ${money(79)}</p>
       <h3>Total: ${money(subtotal + 79)}</h3>
-      <button class="btn" data-cart-whatsapp>Order on WhatsApp</button>
+      <a class="btn" href="/checkout/">Proceed to Checkout</a>
     </div>`;
+  renderPhotoThumbs();
 }
+function renderCheckoutSummary() {
+  const root = $('[data-checkout-summary]');
+  if (!root) return;
 
+  if (!cart.length) {
+    root.innerHTML = '<p>Your cart is empty. <a href="/shop/">Continue Shopping</a></p>';
+    return;
+  }
+
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const delivery = 79;
+
+  root.innerHTML = `
+    <div class="cart-items">
+      ${cart.map(item => `
+        <div class="review">
+          <strong>${escapeHTML(item.name)}</strong>
+          <p>Size: ${escapeHTML(item.size || 'A4')} | Qty: ${item.qty}</p>
+          ${item.photoId ? `<div data-photo-thumb="${escapeHTML(item.photoId)}">Loading photo...</div>` : ''}
+          <p>${money(item.price * item.qty)}</p>
+        </div>
+      `).join('')}
+    </div>
+    <p>Subtotal: <strong>${money(subtotal)}</strong></p>
+    <p>Delivery: <strong>${money(delivery)}</strong></p>
+    <h3>Total: ${money(subtotal + delivery)}</h3>
+  `;
+  renderPhotoThumbs();
+}
 function renderWishlist() {
   const root = $('[data-wishlist-page]');
   if (!root) return;
@@ -134,7 +251,8 @@ document.addEventListener('click', event => {
 
   const qty = event.target.closest('[data-qty]');
   if (qty) {
-    const item = cart.find(x => x.slug === qty.dataset.qty);
+    const [slug, size] = qty.dataset.qty.split('|');
+    const item = cart.find(x => x.slug === slug && (x.size || 'A4') === size);
     if (item) item.qty = Math.max(1, item.qty + Number(qty.dataset.change));
     save(CART_KEY, cart);
     updateCounts();
@@ -143,7 +261,8 @@ document.addEventListener('click', event => {
 
   const remove = event.target.closest('[data-remove]');
   if (remove) {
-    cart = cart.filter(x => x.slug !== remove.dataset.remove);
+    const [slug, size] = remove.dataset.remove.split('|');
+    cart = cart.filter(x => !(x.slug === slug && (x.size || 'A4') === size));
     save(CART_KEY, cart);
     updateCounts();
     renderCart();
@@ -163,17 +282,25 @@ document.addEventListener('click', event => {
     if (item) addToCart(item);
   }
 
-  const whatsapp = event.target.closest('[data-cart-whatsapp]');
-  if (whatsapp) {
-    const lines = cart.map(x => `${x.name} x ${x.qty} = ${money(x.price * x.qty)}`);
-    const subtotal = cart.reduce((sum, x) => sum + x.price * x.qty, 0);
-    const message = `Hello FRAME WALA, I want to order:\n${lines.join('\n')}\nSubtotal: ${money(subtotal)}\nDelivery: ₹79\nTotal: ${money(subtotal + 79)}`;
-    window.open('https://wa.me/919653122382?text=' + encodeURIComponent(message), '_blank');
-  }
+
 });
 
 
 document.addEventListener('change', event => {
+  const sizeSelect = event.target.closest('[data-size-select]');
+  if (sizeSelect) {
+    const scope = sizeSelect.closest('.card, .product');
+    const option = sizeSelect.selectedOptions[0];
+    const price = Number(option?.dataset.price || 550);
+    const label = scope?.querySelector('[data-price-label]');
+    if (label) label.textContent = money(price);
+    scope?.querySelectorAll('[data-add-cart], [data-wishlist-toggle]').forEach(button => {
+      button.dataset.price = String(price);
+      button.dataset.size = sizeSelect.value;
+    });
+    return;
+  }
+
   const input = event.target.closest('[data-photo-input]');
   if (!input) return;
 
@@ -266,3 +393,38 @@ $$('.thumbs button').forEach(button => button.addEventListener('click', () => {
 updateCounts();
 renderCart();
 renderWishlist();
+renderCheckoutSummary();
+
+/* FRAME WALA: Reliable 8-photo slideshow */
+(() => {
+  const slides = document.querySelectorAll('.hero-slideshow .hero-product');
+  if (slides.length < 2) return;
+  let current = 0;
+
+  slides.forEach((slide, index) => {
+    Object.assign(slide.style, {
+      position: 'absolute',
+      inset: '0',
+      width: '100%',
+      height: '100%',
+      objectFit: 'contain',
+      transition: 'transform 700ms ease, opacity 700ms ease',
+      opacity: index === 0 ? '1' : '0',
+      transform: index === 0 ? 'translateX(0)' : 'translateX(100%)'
+    });
+  });
+
+  setInterval(() => {
+    const next = (current + 1) % slides.length;
+    slides[next].style.transition = 'none';
+    slides[next].style.transform = 'translateX(100%)';
+    slides[next].style.opacity = '0';
+    void slides[next].offsetWidth;
+    slides[next].style.transition = 'transform 700ms ease, opacity 700ms ease';
+    slides[next].style.opacity = '1';
+    slides[next].style.transform = 'translateX(0)';
+    slides[current].style.opacity = '0';
+    slides[current].style.transform = 'translateX(-100%)';
+    current = next;
+  }, 3000);
+})();
