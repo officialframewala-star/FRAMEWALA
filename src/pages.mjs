@@ -130,7 +130,7 @@ const productPage = (p) => `
   </div>
  </div>
 </section>
-${sec('You may also like', `<div class="grid">${products.filter((x) => x !== p && x.category === p.category).map(card).join('')}</div>`, 'alt')}`;
+${sec('You may also like', `<div class="grid">${products.filter((x) => x !== p && (p.series ? x.series === p.series : x.category === 'classic')).map(card).join('')}</div>`, 'alt')}`;
 // Pages whose features arrive in later stages: say so honestly and offer a working route.
 const soon = (title, text, extra = '') => head(title) + `<section class="wrap narrow center"><p>${text}</p>${extra}<div class="btns mid"><a class="btn" href="/shop/">Continue Shopping</a><a class="btn ghost" href="${wa('Hello FRAME WALA, I need help with an order.')}" ${ext}>WhatsApp Us</a></div></section>`;
 
