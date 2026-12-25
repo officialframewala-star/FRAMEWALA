@@ -89,6 +89,8 @@ ${sec('Customer Reviews', `<div class="grid">${[1, 2, 3].map(() => '<div class="
 ${sec('Follow Us on Instagram', `<p class="center reveal">See our latest work at ${site.instagramHandle}.</p><p class="center"><a class="btn ghost" href="${site.instagram}" ${ext}>Open Instagram</a></p>`)}
 ${sec('Newsletter', `<p class="center reveal">To hear about new frames and offers, send us a subscribe request by email.</p><p class="center"><a class="btn" href="mailto:${site.email}?subject=${encodeURIComponent('Subscribe me to FRAME WALA updates')}">Subscribe by Email</a></p>`, 'alt')}`;
 
+const categoryPage = (category, title, subtitle) => head(title, subtitle) + `<section class="wrap pad"><p><a class="more" href="/shop/">← All Categories</a></p><div class="grid">${products.filter(p => p.category === category).map(card).join('')}</div></section>`;
+
 const productPage = (p) => `
 <div class="wrap crumbs"><a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>${p.name}</span></div>
 <section class="wrap product">
@@ -128,7 +130,7 @@ const productPage = (p) => `
   </div>
  </div>
 </section>
-${sec('You may also like', `<div class="grid">${products.filter((x) => x !== p).map(card).join('')}</div>`, 'alt')}`;
+${sec('You may also like', `<div class="grid">${products.filter((x) => x !== p && x.category === p.category).map(card).join('')}</div>`, 'alt')}`;
 // Pages whose features arrive in later stages: say so honestly and offer a working route.
 const soon = (title, text, extra = '') => head(title) + `<section class="wrap narrow center"><p>${text}</p>${extra}<div class="btns mid"><a class="btn" href="/shop/">Continue Shopping</a><a class="btn ghost" href="${wa('Hello FRAME WALA, I need help with an order.')}" ${ext}>WhatsApp Us</a></div></section>`;
 
@@ -154,7 +156,9 @@ const contactCards = [
 
 export const pages = [
   { path: '/', title: 'FRAME WALA | Customized Metal Photo Frames and Personalized Gifts', description: 'FRAME WALA makes customized metal photo frames in A4, A6 and custom sizes. Personalized photo gifts. Aapke Lamhe, Hamara Frame.', body: home },
-  { path: '/shop/', title: 'Shop Metal Photo Frames | FRAME WALA', description: 'Shop A4, A6 and customized metal photo frames from FRAME WALA.', body: head('Shop', 'Personalized metal photo frames.') + `<section class="wrap pad"><div class="grid">${products.map(card).join('')}</div></section>` },
+  { path: '/shop/', title: 'Shop Metal Photo Frames | FRAME WALA', description: 'Shop personalized metal photo frames by category.', body: head('Shop', 'Choose your favourite collection.') + `<section class="wrap pad"><div class="grid"><article class="card"><div class="info"><h2>Anime & Pop Culture</h2><p>Explore all anime designs.</p><a class="btn" href="/category/anime/">Explore Anime</a></div></article><article class="card"><div class="info"><h2>Other Designs</h2><p>Explore our original FRAME WALA designs.</p><a class="btn" href="/category/classic/">Explore Designs</a></div></article></div></section>` },
+  { path: '/category/anime/', title: 'Anime Collection | FRAME WALA', description: 'Explore anime-inspired metal panel designs.', body: categoryPage('anime', 'Anime & Pop Culture', 'Choose your favourite anime design.') },
+  { path: '/category/classic/', title: 'Other Designs | FRAME WALA', description: 'Explore FRAME WALA original designs.', body: categoryPage('classic', 'Other Designs', 'Browse our existing designs.') },
   ...products.map((p) => ({
     path: `/products/${p.slug}/`, title: `${p.name} | Personalized Photo Gift | FRAME WALA`, description: `${p.short} Customized ${p.name} by FRAME WALA.`, body: productPage(p),
     ld: [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Shop', '/shop/'], [p.name, `/products/${p.slug}/`]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: (site.url || '') + u })) }],

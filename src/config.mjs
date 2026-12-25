@@ -18,12 +18,23 @@ const sizes = [
 const description = 'Your photograph is printed edge-to-edge on a flat metal panel with a glossy finish. Includes a separate adhesive-backed magnet for wall mounting. Stick the magnet to a suitable wall surface, then attach the metal panel directly to it. No drilling or nails required.';
 
 export const products = [
-  { slug: 'design-01', name: 'FRAME WALA Design 01', photo: 'framewala-01.png', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
-  { slug: 'design-02', name: 'FRAME WALA Design 02', photo: 'framewala-02.png', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
-  { slug: 'design-03', name: 'FRAME WALA Design 03', photo: 'framewala-03.png', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
-  { slug: 'design-04', name: 'FRAME WALA Design 04', photo: 'framewala-04.jpg', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
-  { slug: 'design-05', name: 'FRAME WALA Design 05', photo: 'framewala-05.png', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
-  { slug: 'design-06', name: 'FRAME WALA Design 06', photo: 'framewala-06.png', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
-  { slug: 'design-07', name: 'FRAME WALA Design 07', photo: 'framewala-07.png', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
-  { slug: 'design-08', name: 'FRAME WALA Design 08', photo: 'framewala-08.png', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
+  { slug: 'design-01', name: 'FRAME WALA Design 01', photo: 'framewala-01.png', category: 'classic', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
+  { slug: 'design-02', name: 'FRAME WALA Design 02', photo: 'framewala-02.png', category: 'classic', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
+  { slug: 'design-03', name: 'FRAME WALA Design 03', photo: 'framewala-03.png', category: 'classic', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
+  { slug: 'design-04', name: 'FRAME WALA Design 04', photo: 'framewala-04.jpg', category: 'classic', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
+  { slug: 'design-05', name: 'FRAME WALA Design 05', photo: 'framewala-05.png', category: 'classic', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
+  { slug: 'design-06', name: 'FRAME WALA Design 06', photo: 'framewala-06.png', category: 'classic', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
+  { slug: 'design-07', name: 'FRAME WALA Design 07', photo: 'framewala-07.png', category: 'classic', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
+  { slug: 'design-08', name: 'FRAME WALA Design 08', photo: 'framewala-08.png', category: 'classic', short: 'Glossy, borderless personalized metal photo panel.', description, sizes },
+
+  { slug: 'sukuna-king-of-curses', name: 'Sukuna – King of Curses', photo: 'anime/sukuna-king-of-curses.png', category: 'anime', short: 'Jujutsu Kaisen anime metal panel.', description, sizes },
+  { slug: 'rengoku-flame-hashira', name: 'Rengoku – Flame Hashira', photo: 'anime/rengoku-flame-hashira.png', category: 'anime', short: 'Demon Slayer anime metal panel.', description, sizes },
+  { slug: 'eren-attack-titan', name: 'Eren Yeager – Attack Titan', photo: 'anime/eren-attack-titan.png', category: 'anime', short: 'Attack on Titan anime metal panel.', description, sizes },
+  { slug: 'gojo-infinity', name: 'Gojo Satoru – Infinity', photo: 'anime/gojo-infinity.png', category: 'anime', short: 'Jujutsu Kaisen anime metal panel.', description, sizes },
+  { slug: 'tanjiro-water-breathing', name: 'Tanjiro – Water Breathing', photo: 'anime/tanjiro-water-breathing.png', category: 'anime', short: 'Demon Slayer anime metal panel.', description, sizes },
+  { slug: 'goku-ultra-instinct', name: 'Goku – Ultra Instinct', photo: 'anime/goku-ultra-instinct.png', category: 'anime', short: 'Dragon Ball anime metal panel.', description, sizes },
+  { slug: 'itachi-sharingan', name: 'Itachi Uchiha – Sharingan', photo: 'anime/itachi-sharingan.png', category: 'anime', short: 'Naruto anime metal panel.', description, sizes },
+  { slug: 'luffy-one-piece', name: 'Monkey D. Luffy – One Piece', photo: 'anime/luffy-one-piece.png', category: 'anime', short: 'One Piece anime metal panel.', description, sizes },
+  { slug: 'naruto-red-moon', name: 'Naruto – Red Moon Edition', photo: 'anime/naruto-red-moon.png', category: 'anime', short: 'Naruto anime metal panel.', description, sizes },
+  { slug: 'kakashi-sharingan', name: 'Kakashi – Sharingan & Lightning', photo: 'anime/kakashi-sharingan.png', category: 'anime', short: 'Naruto anime metal panel.', description, sizes },
 ];
