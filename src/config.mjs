@@ -37,4 +37,10 @@ export const products = [
   { slug: 'luffy-one-piece', series: 'one-piece', name: 'Monkey D. Luffy – One Piece', photo: 'anime/luffy-one-piece.png', category: 'anime', short: 'One Piece anime metal panel.', description, sizes },
   { slug: 'naruto-red-moon', series: 'naruto', name: 'Naruto – Red Moon Edition', photo: 'anime/naruto-red-moon.png', category: 'anime', short: 'Naruto anime metal panel.', description, sizes },
   { slug: 'kakashi-sharingan', series: 'naruto', name: 'Kakashi – Sharingan & Lightning', photo: 'anime/kakashi-sharingan.png', category: 'anime', short: 'Naruto anime metal panel.', description, sizes },
+  { slug: 'white-tiger', name: 'White Tiger', photo: 'animals/white-tiger.png', category: 'animal', short: 'Premium animal-themed glossy metal photo panel.', description, sizes },
+  { slug: 'black-panther', name: 'Black Panther', photo: 'animals/black-panther.png', category: 'animal', short: 'Premium animal-themed glossy metal photo panel.', description, sizes },
+  { slug: 'midnight-wolf', name: 'Midnight Wolf', photo: 'animals/midnight-wolf.png', category: 'animal', short: 'Premium animal-themed glossy metal photo panel.', description, sizes },
+  { slug: 'white-horse', name: 'White Horse', photo: 'animals/white-horse.png', category: 'animal', short: 'Premium animal-themed glossy metal photo panel.', description, sizes },
+  { slug: 'siberian-husky', name: 'Siberian Husky', photo: 'animals/siberian-husky.png', category: 'animal', short: 'Premium animal-themed glossy metal photo panel.', description, sizes },
+  { slug: 'golden-retriever', name: 'Golden Retriever', photo: 'animals/golden-retriever.png', category: 'animal', short: 'Premium animal-themed glossy metal photo panel.', description, sizes },
 ];

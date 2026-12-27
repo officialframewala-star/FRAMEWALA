@@ -3,6 +3,15 @@ import { esc, wa, ext, svg } from './layout.mjs';
 const galleryPhotos = ["framewala-01.png","framewala-02.png","framewala-03.png","framewala-04.jpg","framewala-05.png","framewala-06.png","framewala-07.png","framewala-08.png"];
 const productPhotos = Object.fromEntries(products.map(p => [p.slug, p.photo]));
 
+const relatedProducts = (p) => {
+  const animals = products.filter(x => x.category === 'animal');
+  if (p.slug === 'design-04') return animals;
+  if (p.category === 'animal') {
+    return [...animals.filter(x => x !== p), products.find(x => x.slug === 'design-04')].filter(Boolean);
+  }
+  return products.filter(x => x !== p && x.category === 'anime');
+};
+
 const price = (p) => p.price == null ? 'Price to be announced' : `₹${p.price.toLocaleString('en-IN')}`;
 const enquiry = (p) => wa(`Hello FRAME WALA, I would like to order the ${p.name}.`);
 
@@ -130,7 +139,7 @@ const productPage = (p) => `
   </div>
  </div>
 </section>
-${sec('You may also like', `<div class="grid">${products.filter((x) => x !== p && x.category === 'anime').map(card).join('')}</div>`, 'alt')}`;
+${sec('You may also like', `<div class="grid">${relatedProducts(p).map(card).join('')}</div>`, 'alt')}`;
 // Pages whose features arrive in later stages: say so honestly and offer a working route.
 const soon = (title, text, extra = '') => head(title) + `<section class="wrap narrow center"><p>${text}</p>${extra}<div class="btns mid"><a class="btn" href="/shop/">Continue Shopping</a><a class="btn ghost" href="${wa('Hello FRAME WALA, I need help with an order.')}" ${ext}>WhatsApp Us</a></div></section>`;
 
@@ -156,9 +165,10 @@ const contactCards = [
 
 export const pages = [
   { path: '/', title: 'FRAME WALA | Customized Metal Photo Frames and Personalized Gifts', description: 'FRAME WALA makes customized metal photo frames in A4, A6 and custom sizes. Personalized photo gifts. Aapke Lamhe, Hamara Frame.', body: home },
-  { path: '/shop/', title: 'Shop Metal Photo Frames | FRAME WALA', description: 'Shop personalized metal photo frames by category.', body: head('Shop', 'Choose your favourite collection.') + `<section class="wrap pad"><div class="grid"><article class="card"><div class="info"><h2>Anime & Pop Culture</h2><p>Explore all anime designs.</p><a class="btn" href="/category/anime/">Explore Anime</a></div></article><article class="card"><div class="info"><h2>Other Designs</h2><p>Explore our original FRAME WALA designs.</p><a class="btn" href="/category/classic/">Explore Designs</a></div></article></div></section>` },
+  { path: '/shop/', title: 'Shop Metal Photo Frames | FRAME WALA', description: 'Shop personalized metal photo frames by category.', body: head('Shop', 'Choose your favourite collection.') + `<section class="wrap pad"><div class="grid"><article class="card"><div class="info"><h2>Anime & Pop Culture</h2><p>Explore all anime designs.</p><a class="btn" href="/category/anime/">Explore Anime</a></div></article><article class="card"><div class="info"><h2>Other Designs</h2><p>Explore our original FRAME WALA designs.</p><a class="btn" href="/category/classic/">Explore Designs</a></div></article><article class="card"><div class="info"><h2>Animal Collection</h2><p>Explore our animal-themed designs.</p><a class="btn" href="/category/animals/">Explore Animals</a></div></article></div></section>` },
   { path: '/category/anime/', title: 'Anime Collection | FRAME WALA', description: 'Explore anime-inspired metal panel designs.', body: categoryPage('anime', 'Anime & Pop Culture', 'Choose your favourite anime design.') },
   { path: '/category/classic/', title: 'Other Designs | FRAME WALA', description: 'Explore FRAME WALA original designs.', body: categoryPage('classic', 'Other Designs', 'Browse our existing designs.') },
+  { path: '/category/animals/', title: 'Animal Collection | FRAME WALA', description: 'Explore animal-themed metal panel designs.', body: categoryPage('animal', 'Animal Collection', 'Choose your favourite animal design.') },
   ...products.map((p) => ({
     path: `/products/${p.slug}/`, title: `${p.name} | Personalized Photo Gift | FRAME WALA`, description: `${p.short} Customized ${p.name} by FRAME WALA.`, body: productPage(p),
     ld: [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Shop', '/shop/'], [p.name, `/products/${p.slug}/`]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: (site.url || '') + u })) }],
