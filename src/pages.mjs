@@ -6,12 +6,16 @@ const productPhotos = Object.fromEntries(products.map(p => [p.slug, p.photo]));
 const relatedProducts = (p) => {
   const animals = products.filter(x => x.category === 'animal');
   const islamicProducts = products.filter(x => x.category === 'islamic');
+  const hinduProducts = products.filter(x => x.category === 'hindu');
+  const design02 = products.find(x => x.slug === 'design-02');
   const design03 = products.find(x => x.slug === 'design-03');
 
   if (p.slug === 'design-04') return animals;
   if (p.category === 'animal') {
     return [...animals.filter(x => x !== p), products.find(x => x.slug === 'design-04')].filter(Boolean);
   }
+  if (p.slug === 'design-02') return hinduProducts;
+  if (p.category === 'hindu') return [design02].filter(Boolean);
   if (p.slug === 'design-03') {
     return islamicProducts;
   }
