@@ -63,7 +63,7 @@ ${body}
    <p class="tag">${site.tagline}</p>
   </div>
   <div><h2>Quick Links</h2><ul>${links([...nav, ['/faq/', 'FAQ']])}</ul></div>
-  <div><h2>Shop</h2><ul>${links([['/products/a4-metal-photo-frame/', 'A4 Metal Frames'], ['/products/a6-metal-photo-frame/', 'A6 Metal Frames'], ['/products/custom-metal-photo-frame/', 'Custom Metal Frames']])}</ul>
+  <div>
    <h2>Policies</h2><ul>${links([['/privacy-policy/', 'Privacy Policy'], ['/terms/', 'Terms and Conditions'], ['/shipping-policy/', 'Shipping Policy'], ['/refund-policy/', 'Return and Refund Policy']])}</ul></div>
   <div><h2>Contact</h2><ul>
    <li><a href="mailto:${site.email}">${site.email}</a></li>
