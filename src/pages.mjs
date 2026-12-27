@@ -5,7 +5,7 @@ const productPhotos = Object.fromEntries(products.map(p => [p.slug, p.photo]));
 
 const relatedProducts = (p) => {
   const animals = products.filter(x => x.category === 'animal');
-  const islamic = products.find(x => x.slug === 'makkah-kaaba-night');
+  const islamicProducts = products.filter(x => x.category === 'islamic');
   const design03 = products.find(x => x.slug === 'design-03');
 
   if (p.slug === 'design-04') return animals;
@@ -13,9 +13,9 @@ const relatedProducts = (p) => {
     return [...animals.filter(x => x !== p), products.find(x => x.slug === 'design-04')].filter(Boolean);
   }
   if (p.slug === 'design-03') {
-    return [islamic].filter(Boolean);
+    return islamicProducts;
   }
-  if (p.slug === 'makkah-kaaba-night') return [design03].filter(Boolean);
+  if (p.category === 'islamic') return [design03].filter(Boolean);
 
   return products.filter(x => x !== p && x.category === 'anime');
 };
