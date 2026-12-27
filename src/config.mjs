@@ -43,4 +43,5 @@ export const products = [
   { slug: 'white-horse', name: 'White Horse', photo: 'animals/white-horse.png', category: 'animal', short: 'Premium animal-themed glossy metal photo panel.', description, sizes },
   { slug: 'siberian-husky', name: 'Siberian Husky', photo: 'animals/siberian-husky.png', category: 'animal', short: 'Premium animal-themed glossy metal photo panel.', description, sizes },
   { slug: 'golden-retriever', name: 'Golden Retriever', photo: 'animals/golden-retriever.png', category: 'animal', short: 'Premium animal-themed glossy metal photo panel.', description, sizes },
+  { slug: 'makkah-kaaba-night', name: 'Makkah Kaaba Night View', photo: 'islamic/makkah-kaaba-night.png', category: 'islamic', short: 'Premium Islamic-themed glossy metal photo panel.', description, sizes },
 ];
