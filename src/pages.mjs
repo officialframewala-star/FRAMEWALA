@@ -13,7 +13,7 @@ const relatedProducts = (p) => {
     return [...animals.filter(x => x !== p), products.find(x => x.slug === 'design-04')].filter(Boolean);
   }
   if (p.slug === 'design-03') {
-    return [...products.filter(x => x !== p && x.category === 'anime'), islamic].filter(Boolean);
+    return [islamic].filter(Boolean);
   }
   if (p.slug === 'makkah-kaaba-night') return [design03].filter(Boolean);
 
